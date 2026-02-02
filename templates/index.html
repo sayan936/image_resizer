@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Image Resizer</h1>
+      <p>Upload images, resize them, and download the results.</p>
+    </header>
+
+    <!-- Drop Zone -->
+    <div id="drop-zone" class="drop-zone">
+      <p>Drag &amp; drop images here or <span class="browse-link">click to browse</span></p>
+      <input type="file" id="file-input" multiple accept="image/*" hidden>
+    </div>
+
+    <!-- Preview Grid -->
+    <div id="preview-grid" class="preview-grid"></div>
+
+    <!-- Resize Options -->
+    <div id="options" class="options hidden">
+      <h2>Resize Options</h2>
+
+      <div class="mode-toggle">
+        <label>
+          <input type="radio" name="mode" value="dimensions" checked>
+          By Dimensions
+        </label>
+        <label>
+          <input type="radio" name="mode" value="percentage">
+          By Percentage
+        </label>
+      </div>
+
+      <!-- Dimension inputs -->
+      <div id="dimension-inputs" class="input-group">
+        <label>
+          Width (px)
+          <input type="number" id="width" min="1" value="800">
+        </label>
+        <label>
+          Height (px)
+          <input type="number" id="height" min="1" value="600">
+        </label>
+      </div>
+
+      <!-- Percentage inputs -->
+      <div id="percentage-inputs" class="input-group hidden">
+        <label>
+          Percentage
+          <input type="number" id="percentage" min="1" value="50">
+        </label>
+        <div class="presets">
+          <button type="button" data-value="25">25%</button>
+          <button type="button" data-value="50">50%</button>
+          <button type="button" data-value="75">75%</button>
+          <button type="button" data-value="100">100%</button>
+          <button type="button" data-value="150">150%</button>
+          <button type="button" data-value="200">200%</button>
+        </div>
+      </div>
+
+      <!-- Output format -->
+      <div class="input-group">
+        <label>
+          Output Format
+          <select id="output-format">
+            <option value="original">Same as Original</option>
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="resize-btn" class="btn-primary">Resize Images</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Processing images&hellip;</p>
+    </div>
+
+    <!-- Download Section -->
+    <div id="download-section" class="download-section hidden">
+      <h2>Done!</h2>
+      <p>Your resized images are ready.</p>
+      <a id="download-link" class="btn-primary" download>Download</a>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
